@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4b91;
+            --soft-pink: #ffb3c6;
+            --bg-pink: #ffe3ec;
+            --deep-red: #ff0a54;
+            --glow: 0 0 25px rgba(255, 75, 145, 0.7);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circleAt Center, #f1bccd 0%, #ffb3c6 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Decorative Floating Clouds --- */
+        .cloud {
+            position: absolute;
+            background: white;
+            filter: blur(35px);
+            opacity: 0.3;
+            border-radius: 50%;
+            z-index: 1;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            from { transform: translateX(-20vw); }
+            to { transform: translateX(120vw); }
+        }
+
+        /* --- Sparkle Trail --- */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            box-shadow: 0 0 10px white;
+            animation: sparkleShrink 1s forwards;
+        }
+
+        @keyframes sparkleShrink {
+            0% { transform: scale(1.5) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(180deg); opacity: 0; }
+        }
+
+        /* --- Flying Hearts --- */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 75, 145, 0.5);
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: fly 6s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Main Container --- */
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 50px;
+            border-radius: 50px;
+            box-shadow: 
+                0 25px 50px rgba(255, 10, 84, 0.2), 
+                inset 0 0 30px rgba(255, 255, 255, 0.4),
+                0 0 0 10px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            width: 440px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: containerEntrance 1.2s ease-out;
+        }
+
+        @keyframes containerEntrance {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h2 { 
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-pink); 
+            font-size: 2.5rem;
+            margin: 0;
+            animation: fadeInDown 1s ease both;
+        }
+
+        h1 { 
+            color: var(--deep-red); 
+            margin-top: 10px; 
+            font-size: 2rem;
+            text-shadow: 0 5px 15px rgba(255, 255, 255, 0.8);
+            animation: fadeInDown 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .instruction { 
+            color: #666; 
+            font-style: italic; 
+            font-size: 0.9rem;
+            margin-top: 15px;
+            animation: fadeIn 1.5s ease 0.6s both;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            height: 180px; 
+            position: relative;
+        }
+
+        button {
+            padding: 16px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, var(--deep-red), var(--primary-pink));
+            color: white;
+            box-shadow: var(--glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shimmer effect for Yes button */
+        #yesBtn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 0 40px rgba(255, 10, 84, 0.9);
+        }
+
+        #noBtn {
+            background-color: #fff;
+            color: var(--primary-pink);
+            position: absolute;
+            white-space: nowrap;
+            border: 2px solid var(--soft-pink);
+            z-index: 10;
+        }
+
+        /* --- Success Screen --- */
+        #success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .yay-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-red);
+            font-size: 4rem;
+            margin: 0;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        .hug-img {
+            width: 280px;
+            border-radius: 40px;
+            margin: 25px 0;
+            border: 5px solid white;
+            box-shadow: 0 15px 45px rgba(255, 75, 145, 0.4);
+        }
+
+        .love-footer {
+            color: var(--primary-pink);
+            font-size: 2.2rem;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="decoration-layer"></div>
+    <div id="heart-bg"></div>
+
+    <div class="container" id="mainContainer">
+        <div id="ask-screen">
+            <h2>Hey Beautii,</h2>
+            <h1>Will you be my valentine? 💕</h1>
+            <p class="instruction">Every "No" is just a "Yes" waiting to happen... 😉</p>
+            
+            <div class="buttons" id="buttonArea">
+                <button id="yesBtn">Yes, Forever! 💍</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen">
+            <div class="yay-text">YAY!!!</div>
+            <p style="font-size: 1.3rem; color: #ff4b91; font-weight: 600;">Best decision ever 😘</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmfjurz2Qsl6oWe5vB4C6JRMnFd6SSmD75ng&s" alt="Cute Hug" class="hug-img">
+            <div class="love-footer">I love you! ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const askScreen = document.getElementById('ask-screen');
+        const successScreen = document.getElementById('success-screen');
+        const buttonArea = document.getElementById('buttonArea');
+        const heartBg = document.getElementById('heart-bg');
+        const decoLayer = document.getElementById('decoration-layer');
+
+        const funnyWords = ["Catch me! ✨", "Nice try!", "Try harder! 🏃‍♀️", "Not quite!", "Nope!", "Wrong way!", "Almost! 😉", "Denied!", "Think again! ❤️"];
+
+        // 1. Create Floating Clouds
+        function createClouds() {
+            for(let i=0; i<5; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('cloud');
+                let size = Math.random() * 200 + 150;
+                cloud.style.width = size + 'px';
+                cloud.style.height = size + 'px';
+                cloud.style.top = Math.random() * 100 + 'vh';
+                cloud.style.left = '-200px';
+                cloud.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                cloud.style.animationDelay = (Math.random() * 10) + 's';
+                decoLayer.appendChild(cloud);
+            }
+        }
+        createClouds();
+
+        // 2. Sparkle Trail Effect
+        document.addEventListener('mousemove', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+
+        // 3. Background Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.opacity = Math.random();
+            heartBg.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // 4. The Impossible No Button
+        function moveNoButton() {
+            noBtn.innerText = funnyWords[Math.floor(Math.random() * funnyWords.length)];
+            const areaWidth = buttonArea.clientWidth;
+            const areaHeight = buttonArea.clientHeight;
+            const newX = Math.random() * (areaWidth - noBtn.offsetWidth);
+            const newY = Math.random() * (areaHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNoButton(); });
+
+        // 5. Yes Button Logic
+        yesBtn.addEventListener('click', () => {
+            askScreen.style.display = 'none';
+            successScreen.style.display = 'flex';
+            // Final Explosion of hearts
+            for(let i=0; i<60; i++) setTimeout(createHeart, i * 15);
+        });
+    </script>
+</body>
+</html>
